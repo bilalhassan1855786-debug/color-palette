@@ -1,20 +1,28 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import PaletteCard from "@/components/PaletteCard";
 import { generatePalette } from "@/components/utils";
 import { useRouter } from "next/navigation";
 
 export default function Home() {
-  const [palette, setPalette] = useState<string[]>(generatePalette());
+  const [palette, setPalette] = useState<string[] | null>(null);
   const router = useRouter();
 
+  // ✅ generate AFTER hydration
+  useEffect(() => {
+    setPalette(generatePalette());
+  }, []);
+
   const savePalette = () => {
+    if (!palette) return;
     const saved = JSON.parse(localStorage.getItem("palettes") || "[]");
     saved.push(palette);
     localStorage.setItem("palettes", JSON.stringify(saved));
     alert("Palette Saved!");
   };
+
+  if (!palette) return null; // wait until mounted
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-black to-blue-900 text-white">

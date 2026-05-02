@@ -1,5 +1,6 @@
 "use client";
-import { copy } from "./utils";
+import { copyToClipboard } from "./utils";
+
 
 export default function PaletteCard({ colors }: { colors: string[] }) {
   return (
@@ -7,7 +8,7 @@ export default function PaletteCard({ colors }: { colors: string[] }) {
       {colors.map((c) => (
         <div
           key={c}
-          onClick={() => copy(c)}
+          onClick={() => copyToClipboard(c)}
           className="h-28 flex items-end justify-center cursor-pointer"
           style={{ background: c }}
         >
